@@ -1,0 +1,7 @@
+# deploy.bat offline: free rehearsal with scripted answers. No WhatsApp or AI calls.
+services:
+  agent:
+    environment:
+      WHATSAPP_MODE: simulator
+      LLM_PROVIDER: mock
+      DATABASE_PATH: ./data/jewellery-rehearsal.sqlite3

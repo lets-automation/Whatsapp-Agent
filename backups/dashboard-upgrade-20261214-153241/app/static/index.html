@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c34">
+  <title>Lets Automation · Conversation studio</title>
+  <link rel="stylesheet" href="/assets/console.css">
+  <script src="/assets/console.js" defer></script>
+</head>
+<body>
+  <section id="unlock" class="unlock-screen">
+    <div class="unlock-card">
+      <span class="brand-mark large" aria-hidden="true">la<span>↗</span></span>
+      <p class="eyebrow">LETS AUTOMATION</p>
+      <h1>Your conversations.<br>A little more capable.</h1>
+      <p class="muted">A private workspace to rehearse your WhatsApp assistant, follow enquiries, and take over when it matters.</p>
+      <form id="unlock-form">
+        <label for="admin-token">Workspace access key</label>
+        <input id="admin-token" type="password" autocomplete="off" placeholder="Paste ADMIN_TOKEN from .env" required>
+        <button type="submit" class="primary full">Open workspace <span>→</span></button>
+        <p id="unlock-error" role="alert" class="form-error"></p>
+      </form>
+      <p class="small muted">Your access key stays in this tab's memory. It is cleared when you lock or reload the workspace.</p>
+    </div>
+    <div class="unlock-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><p>Good conversations.<br>Thoughtful automation.</p><span>SURAT, INDIA · BUILT FOR YOUR BUSINESS</span></div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Lets Automation home"><span class="brand-mark">la<span>↗</span></span><span>Lets<br><strong>Automation</strong></span></a>
+      <p class="nav-caption">YOUR WORKSPACE</p>
+      <nav aria-label="Workspace pages">
+        <button class="nav-item active" data-view="inbox"><span>◫</span> Conversations</button>
+        <button class="nav-item" data-view="leads"><span>◎</span> Enquiries</button>
+        <button class="nav-item" data-view="setup"><span>⚙</span> Setup &amp; readiness</button>
+      </nav>
+      <div class="sidebar-note"><span class="mini-dot"></span><strong>Human help, always.</strong><p>Pause a chat before replying yourself. Resume when you're ready.</p></div>
+      <div class="sidebar-bottom"><span class="avatar owner">LA</span><div><strong>Business workspace</strong><small>Owner access</small></div><button id="lock" class="icon-button" aria-label="Lock workspace" title="Lock workspace">↪</button></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><p class="eyebrow">CONVERSATION STUDIO</p><h1 id="page-title">A good conversation starts here.</h1></div><div class="top-actions"><span id="mode-badge" class="badge">Loading</span><button id="global-toggle" class="secondary danger-text">Pause all bots</button></div></header>
+      <div id="mode-note" class="notice"><span class="mini-dot"></span><span id="mode-copy">Loading workspace…</span></div>
+      <section class="stats" aria-label="Workspace statistics">
+        <div><span>Active demos</span><strong id="stat-active">0</strong><small>Conversations in progress</small></div>
+        <div><span>Saved enquiries</span><strong id="stat-leads">0</strong><small>Details ready for your team</small></div>
+        <div><span>Waiting to process</span><strong id="stat-queue">0</strong><small id="stat-uncertain">No uncertain sends</small></div>
+        <div><span>Average model response</span><strong id="stat-latency">—</strong><small id="stat-tokens">No AI calls yet</small></div>
+      </section>
+
+      <section id="view-inbox" class="view inbox-layout">
+        <section class="conversation-list panel" aria-label="Conversations">
+          <div class="panel-heading"><h2>Conversations <span id="conversation-count" class="count">0</span></h2><button id="new-demo" class="icon-button" title="New rehearsal participant" aria-label="New rehearsal participant">＋</button></div>
+          <div class="list-description">Every business has a story.</div>
+          <div id="conversation-items" class="conversation-items"></div>
+          <div class="list-footer"><span class="mini-dot"></span><span id="enrollment-state">Enrollment open · Send DEMO</span></div>
+        </section>
+
+        <section class="chat panel" aria-label="Selected conversation">
+          <div class="chat-header"><span class="avatar" id="chat-avatar">?</span><div class="chat-identity"><h2 id="chat-title">Your next conversation</h2><span id="chat-subtitle">Start a rehearsal to see the assistant in action</span></div><span id="chat-state" class="badge subtle">Ready</span></div>
+          <div id="chat-controls" class="chat-controls" hidden><button class="text-button" data-control="pause">Pause bot</button><button class="text-button" data-control="resume">Resume</button><button class="text-button" data-control="extend">Extend time</button><button class="text-button" data-control="reset">Reset demo</button><span id="session-budget" class="small muted"></span></div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="quick-prompts" class="quick-prompts" aria-label="Rehearsal messages"><button data-message="DEMO">Start demo ↗</button><button data-message="What services do you offer?">Services</button><button data-message="How much does it cost?">Pricing</button><button data-message="हिंदी में बात करें">हिंदी</button><button data-message="ગુજરાતીમાં વાત કરો">ગુજરાતી</button><button data-message="HUMAN">Human help</button></div>
+          <form id="message-form" class="composer"><div class="composer-meta"><label for="speaker">Send as</label><select id="speaker"><option value="customer">Rehearsal customer</option><option value="team">Your team</option></select><span id="participant-label" class="small muted"></span></div><div class="composer-input"><textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message…" aria-label="Message" required></textarea><button id="send-message" class="primary send-button" type="submit" aria-label="Send message">↑</button></div><span id="composer-hint" class="small muted">Enter to send · Shift + Enter for a new line</span></form>
+        </section>
+
+        <aside class="lead-panel panel" aria-label="Enquiry details"><div class="panel-heading"><h2>Enquiry details</h2><span class="tiny-label">LIVE</span></div><p class="lead-intro">A little context makes the next conversation better.</p><div id="lead-fields"></div><div class="next-step"><p class="eyebrow">NEXT STEP</p><p id="next-step">No next step requested yet.</p></div><details class="activity"><summary>Conversation activity</summary><div id="audit-items"></div></details><p class="lead-footnote">Only details stated by this customer are saved. Missing information stays blank.</p></aside>
+      </section>
+
+      <section id="view-leads" class="view panel leads-view" hidden><div class="panel-heading"><div><p class="eyebrow">FROM CONVERSATION TO CONNECTION</p><h2>Your enquiry book</h2></div><button id="export-leads" class="secondary">Export CSV ↓</button></div><p class="muted">Customer-stated details and discussion requests, ready for your next step.</p><div class="table-scroll"><table><thead><tr><th>Person / business</th><th>Problem</th><th>Service interest</th><th>Next step</th><th>Contact</th></tr></thead><tbody id="leads-table"></tbody></table></div></section>
+
+      <section id="view-setup" class="view setup-view" hidden><div class="panel setup-main"><p class="eyebrow">A SMALL, THOUGHTFUL SETUP</p><h2>From rehearsal to your business number.</h2><p class="muted">Connect through your own Meta account. Keeping the Business app active requires supported Coexistence; availability for your account still needs checking.</p><ol class="setup-steps"><li><span>01</span><div><h3>Company knowledge</h3><p id="knowledge-status">Checking approved facts…</p><p>Company information lives in the knowledge folder. Restart after updating it.</p></div></li><li><span>02</span><div><h3>Billing-enabled Gemini</h3><p>Set your private Gemini API key, tested model, and billing confirmation in .env. Start with synthetic rehearsal messages.</p></div></li><li><span>03</span><div><h3>Connect your existing number</h3><p>Open your Meta app dashboard and check onboarding for your number. Follow docs/GO-LIVE.md to finish the direct connection and verify incoming messages.</p></div></li><li><span>04</span><div><h3>Run a real phone rehearsal</h3><p>Open the public HTTPS webhook, send DEMO from another phone, and verify languages, lead capture, delivery, and human takeover.</p></div></li></ol></div><aside class="panel setup-aside"><h2>Your demo invitation</h2><p class="muted">The QR opens WhatsApp. Your customer taps Send to begin.</p><div id="qr-placeholder" class="qr-placeholder">Set the confirmed company number in .env to create your QR.</div><img id="demo-qr" alt="WhatsApp DEMO QR code" hidden><a id="demo-link" target="_blank" rel="noopener noreferrer" hidden>Open demo invitation ↗</a><p class="small muted">A QR code does not confirm the agent is live. Complete the external-phone test first.</p><hr><h3>Operating guide</h3><p class="muted">Open README.md and docs/GO-LIVE.md in your project for exact setup commands and the remaining account steps.</p><p class="small muted">Text messages · English, Hindi &amp; Gujarati<br>Discussion requests · Human takeover</p></aside></section>
+      <footer class="footer"><span>Lets Automation · Surat, Gujarat</span><span>Built for useful conversations.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

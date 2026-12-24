@@ -1,0 +1,23 @@
+id,name,category,price,availability,diamond_type,shape,carat,colour,clarity,cut,certificate,metal,size,style,occasion
+R101,Classic Round Solitaire Ring,Ring,78000,In stock,Natural,Round,0.30 ct,G,VS2,Excellent,IGI,18K white gold,Size 12,Solitaire 4-prong,Engagement
+R102,Oval Solitaire Ring,Ring,165000,In stock,Natural,Oval,0.50 ct,F,VS1,Excellent,GIA,18K yellow gold,Size 13,Solitaire 4-prong,Engagement
+R103,Princess Solitaire Ring,Ring,235000,In stock,Natural,Princess,0.70 ct,G,VS2,Very good,GIA,Platinum,Size 14,Solitaire 4-prong,Engagement
+R104,Grand Round Solitaire Ring,Ring,425000,Made to order,Natural,Round,1.00 ct,F,VS1,Excellent,GIA,Platinum,Any size,Solitaire 6-prong,Engagement
+R201,Lab-Grown Oval Solitaire Ring,Ring,68000,In stock,Lab-grown,Oval,1.00 ct,E,VS1,Excellent,IGI,18K white gold,Size 12,Solitaire hidden halo,Engagement
+R202,Lab-Grown Emerald-Cut Ring,Ring,92000,In stock,Lab-grown,Emerald,1.50 ct,F,VVS2,Excellent,IGI,18K yellow gold,Size 13,Solitaire 4-prong,Engagement
+R203,Lab-Grown Round Solitaire Ring,Ring,138000,In stock,Lab-grown,Round,2.00 ct,E,VS1,Excellent,IGI,18K white gold,Size 14,Solitaire 6-prong,Engagement
+R301,Pear Halo Ring,Ring,148000,In stock,Natural,Pear,0.40 ct,G,VS2,Very good,IGI,18K rose gold,Size 12,Halo,Engagement or anniversary
+R302,Cushion Halo Ring,Ring,215000,In stock,Natural,Cushion,0.60 ct,F,VS2,Excellent,IGI,18K white gold,Size 13,Halo,Engagement or anniversary
+R401,Half-Eternity Diamond Band,Ring,58000,In stock,Natural,Round,0.35 ct total,G,VS-SI,Very good,Store certificate,18K yellow gold,Size 12,Band,Wedding or daily wear
+R402,Full-Eternity Diamond Band,Ring,128000,Made to order,Natural,Round,1.00 ct total,F-G,VS,Excellent,IGI,Platinum,Any size,Band,Wedding or anniversary
+R403,Men's Diamond Band,Ring,74000,In stock,Natural,Round,0.20 ct total,G,VS-SI,Very good,Store certificate,18K white gold,Size 20,Band,Wedding
+N101,Round Solitaire Necklace,Necklace,62000,In stock,Natural,Round,0.30 ct,G,VS2,Excellent,IGI,18K white gold,16-18 inch,Solitaire pendant,Gift or daily wear
+N102,Pear Drop Necklace,Necklace,96000,In stock,Natural,Pear,0.40 ct,F,VS2,Very good,IGI,18K rose gold,16-18 inch,Solitaire pendant,Gift or anniversary
+N103,Lab-Grown Oval Necklace,Necklace,54000,In stock,Lab-grown,Oval,1.00 ct,E,VS1,Excellent,IGI,18K yellow gold,16-18 inch,Solitaire pendant,Gift or daily wear
+N201,Heart Halo Necklace,Necklace,72000,In stock,Natural,Heart,0.25 ct,G,VS2,Very good,IGI,18K rose gold,16-18 inch,Halo pendant,Gift or anniversary
+N202,Round Halo Necklace,Necklace,118000,In stock,Natural,Round,0.50 ct,F,VS2,Excellent,IGI,18K white gold,16-18 inch,Halo pendant,Gift or anniversary
+N301,Lab-Grown Tennis Necklace,Necklace,385000,In stock,Lab-grown,Round,10.00 ct total,F-G,VS,Excellent,IGI,18K white gold,16 inch,Tennis,Wedding or party
+N302,Natural Diamond Tennis Necklace,Necklace,890000,Made to order,Natural,Round,8.00 ct total,F-G,VS,Excellent,IGI,18K white gold,16 inch,Tennis,Wedding or party
+N401,Floral Bridal Necklace Set,Necklace,650000,Made to order,Natural,Round,6.00 ct total,F-G,VS,Excellent,IGI,18K yellow gold,16 inch,Bridal set with earrings,Wedding
+N402,Pear Cascade Bridal Necklace Set,Necklace,1450000,Made to order,Natural,Pear,14.00 ct total,F-G,VS,Excellent,IGI,18K white gold,16 inch,Bridal set with earrings,Wedding
+N403,Lab-Grown Bridal Necklace Set,Necklace,420000,In stock,Lab-grown,Round,9.00 ct total,E-F,VS,Excellent,IGI,18K yellow gold,16 inch,Bridal set with earrings,Wedding

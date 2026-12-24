@@ -1,0 +1,95 @@
+{
+  "role": "A diamond trader supplying loose certified diamonds, natural and lab-grown, to jewellers, retailers, traders and individual buyers.",
+  "fields": [
+    {
+      "key": "diamond_type",
+      "label": "Natural / lab-grown",
+      "report": true
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "report": true
+    },
+    {
+      "key": "carat",
+      "label": "Carat / size",
+      "report": true
+    },
+    {
+      "key": "colour",
+      "label": "Colour",
+      "report": true
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "report": true
+    },
+    {
+      "key": "cut",
+      "label": "Cut"
+    },
+    {
+      "key": "certificate",
+      "label": "Certificate",
+      "report": true
+    },
+    {
+      "key": "quantity",
+      "label": "Quantity"
+    },
+    {
+      "key": "budget",
+      "label": "Budget"
+    },
+    {
+      "key": "delivery",
+      "label": "Delivery"
+    }
+  ],
+  "card_fields": [
+    "carat",
+    "shape",
+    "colour",
+    "clarity",
+    "cut",
+    "certificate"
+  ],
+  "price_rule": "list",
+  "negotiation_handoff": true,
+  "sample_prompts": [
+    [
+      "Hi",
+      "Hi"
+    ],
+    [
+      "1 ct round",
+      "I need a 1 carat round, E or F colour, VS1, GIA certified"
+    ],
+    [
+      "Lab-grown",
+      "Show me lab grown oval diamonds"
+    ],
+    [
+      "List",
+      "Can you send me your stock list?"
+    ],
+    [
+      "Payment",
+      "What are your payment terms and minimum order?"
+    ],
+    [
+      "Certificate",
+      "Do you give the GIA certificate?"
+    ],
+    [
+      "Price talk",
+      "Is the price flexible?"
+    ],
+    [
+      "ગુજરાતી",
+      "1 carat no round diamond joiye che"
+    ]
+  ]
+}

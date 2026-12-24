@@ -1,0 +1,12 @@
+{
+  "company_name": "NPJ Jewels",
+  "approved": true,
+  "approved_by": "Demo content for a client presentation (sample data, not a real store)",
+  "approved_at": "2026-12-14",
+  "version": "demo-1",
+  "public_contact": {
+    "location": "Showroom: Ghod Dod Road, Surat, Gujarat (sample address). Mon–Sat 11 am–8:30 pm; Sunday by appointment."
+  },
+  "sources": ["Sample content written for the WhatsApp demo, 2026-12-14"],
+  "note": "Every store detail, policy and price in this folder is SAMPLE data. Replace company_name, public_contact, the .md files and pricing.json with the client's approved details before any real customer use."
+}

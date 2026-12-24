@@ -1,0 +1,108 @@
+{
+  "allow_plain_numbers": true,
+  "copy": {
+    "auto_intro": {
+      "en": "Welcome to {brand} 💎 I'm the company's AI assistant. Send HUMAN anytime to chat with our sales team, or STOP to pause replies.",
+      "hi": "{brand} में आपका स्वागत है 💎 मैं कंपनी का AI सहायक हूँ। सेल्स टीम से बात करने के लिए कभी भी HUMAN भेजें, या जवाब रोकने के लिए STOP भेजें।",
+      "gu": "{brand} માં આપનું સ્વાગત છે 💎 હું કંપનીનો AI સહાયક છું. સેલ્સ ટીમ સાથે વાત કરવા ગમે ત્યારે HUMAN મોકલો, અથવા જવાબો રોકવા STOP મોકલો."
+    },
+    "welcome": {
+      "en": "Hi! Welcome to {brand} 💎 I'm the AI assistant. I can find loose diamonds by shape, carat, colour and clarity, share list prices and book an office visit. Send HUMAN for our sales team or STOP to end. Which diamond are you looking for?",
+      "hi": "नमस्ते! {brand} में आपका स्वागत है 💎 मैं AI सहायक हूँ। मैं शेप, कैरेट, कलर और क्लैरिटी के हिसाब से डायमंड दिखा सकता हूँ और लिस्ट प्राइस बता सकता हूँ। सेल्स टीम के लिए HUMAN या बंद करने के लिए STOP भेजें। आप कैसा डायमंड ढूँढ रहे हैं?",
+      "gu": "નમસ્તે! {brand} માં આપનું સ્વાગત છે 💎 હું AI સહાયક છું. હું શેપ, કેરેટ, કલર અને ક્લેરિટી પ્રમાણે ડાયમંડ બતાવી શકું છું અને લિસ્ટ પ્રાઇસ જણાવી શકું છું. સેલ્સ ટીમ માટે HUMAN અથવા બંધ કરવા STOP મોકલો. આપ કેવો ડાયમંડ શોધો છો?"
+    },
+    "unknown": {
+      "en": "I don't have that detail in the company's approved information. Send HUMAN and our sales team will help you.",
+      "hi": "यह जानकारी कंपनी की स्वीकृत जानकारी में नहीं है। HUMAN भेजें, सेल्स टीम आपकी मदद करेगी।",
+      "gu": "આ માહિતી કંપનીની મંજૂર વિગતોમાં નથી. HUMAN મોકલો, સેલ્સ ટીમ આપની મદદ કરશે."
+    },
+    "fallback": {
+      "en": "Sorry, I'm having trouble answering right now. Please send a short text message, or send HUMAN for our sales team.",
+      "hi": "माफ़ कीजिए, अभी जवाब देने में परेशानी हो रही है। कृपया छोटा संदेश भेजें, या सेल्स टीम के लिए HUMAN भेजें।",
+      "gu": "માફ કરશો, હમણાં જવાબ આપવામાં મુશ્કેલી છે. કૃપા કરીને ટૂંકો સંદેશ મોકલો, અથવા સેલ્સ ટીમ માટે HUMAN મોકલો."
+    },
+    "price": {
+      "en": "Prices depend on the exact stone. Our sales team can share a quote. Send HUMAN to connect.",
+      "hi": "कीमत डायमंड पर निर्भर करती है। सेल्स टीम कोटेशन दे सकती है। जुड़ने के लिए HUMAN भेजें।",
+      "gu": "કિંમત ડાયમંડ પર આધારિત છે. સેલ્સ ટીમ ક્વોટ આપી શકે છે. જોડાવા HUMAN મોકલો."
+    },
+    "price_caveat": {
+      "en": "The price depends on the exact carat, colour, clarity, cut and certificate. Tell me what you need and I'll show matching stones.",
+      "hi": "कीमत कैरेट, कलर, क्लैरिटी, कट और सर्टिफिकेट पर निर्भर करती है। अपनी ज़रूरत बताइए, मैं मिलते हुए डायमंड दिखाऊँगा।",
+      "gu": "કિંમત કેરેટ, કલર, ક્લેરિટી, કટ અને સર્ટિફિકેટ પર આધારિત છે. આપની જરૂરિયાત જણાવો, હું મળતા ડાયમંડ બતાવીશ."
+    },
+    "media": {
+      "en": "Thank you for sharing! I can only read text here. Please type the shape, carat, colour and clarity you need, or send HUMAN for our sales team.",
+      "hi": "शेयर करने के लिए धन्यवाद! मैं यहाँ केवल टेक्स्ट पढ़ सकता हूँ। शेप, कैरेट, कलर और क्लैरिटी लिखकर बताएं, या सेल्स टीम के लिए HUMAN भेजें।",
+      "gu": "શેર કરવા બદલ આભાર! હું અહીં ફક્ત ટેક્સ્ટ વાંચી શકું છું. શેપ, કેરેટ, કલર અને ક્લેરિટી લખીને જણાવો, અથવા સેલ્સ ટીમ માટે HUMAN મોકલો."
+    },
+    "meeting_saved": {
+      "en": "Lovely! I've noted your office visit request for our team. It isn't confirmed yet — our sales team will message or call you to confirm the slot. Which day and time suit you best?",
+      "hi": "बहुत बढ़िया! मैंने आपकी ऑफिस विज़िट की रिक्वेस्ट टीम के लिए नोट कर ली है। यह अभी कन्फ़र्म नहीं है — सेल्स टीम समय कन्फ़र्म करने के लिए आपसे संपर्क करेगी। आपके लिए कौन सा दिन और समय ठीक रहेगा?",
+      "gu": "સરસ! મેં આપની ઓફિસ મુલાકાતની વિનંતી ટીમ માટે નોંધી લીધી છે. તે હજી કન્ફર્મ નથી — સેલ્સ ટીમ સમય કન્ફર્મ કરવા આપનો સંપર્ક કરશે. આપને કયો દિવસ અને સમય અનુકૂળ રહેશે?"
+    },
+    "meeting_next_step": {
+      "en": "Office visit requested"
+    },
+    "meeting_saved_with_time": {
+      "en": "Noted: {when}. Your office visit request is saved for this day and time. It isn't confirmed yet — our sales team will confirm your slot shortly."
+    },
+    "visit_time_flexible": {
+      "en": "Great, noted that you're flexible on timing. Our sales team will suggest a slot and confirm your office visit shortly. If a particular day or time suits you best, just tell me."
+    },
+    "booking_status_requested": {
+      "en": "Not confirmed yet. Your office visit request for {when} is with our team — our sales team will message or call you shortly to confirm the slot."
+    },
+    "booking_status_needs_time": {
+      "en": "Not confirmed yet. Your office visit request is with our team. Which day and time suit you best? Our sales team will then confirm your slot."
+    },
+    "booking_status_confirmed": {
+      "en": "Yes, your office visit is booked for {when}. See you then! Send HUMAN if you need to change it."
+    },
+    "booking_status_confirmed_no_time": {
+      "en": "Yes, your office visit is confirmed by our team. Send HUMAN if you need the details or want to change it."
+    },
+    "booking_status_completed": {
+      "en": "Our records show your last office visit is completed. Would you like to plan another visit? Tell me which day and time suit you best."
+    },
+    "booking_status_cancelled": {
+      "en": "Your earlier office visit request was cancelled. Would you like to plan a new visit? Tell me which day and time suit you best."
+    },
+    "booking_status_none": {
+      "en": "I don't see an office visit request from you yet. Would you like to plan one? Tell me which day and time suit you best."
+    },
+    "lead_saved": {
+      "en": "Thank you, I've noted your preferences for our sales team.",
+      "hi": "धन्यवाद, मैंने आपकी पसंद सेल्स टीम के लिए नोट कर ली है।",
+      "gu": "આભાર, મેં આપની પસંદગી સેલ્સ ટીમ માટે નોંધી લીધી છે."
+    },
+    "discovery": {
+      "en": "Which shape and carat size do you need, natural or lab-grown?",
+      "hi": "आपको कौन सा शेप और कैरेट चाहिए, नेचुरल या लैब-ग्रोन?",
+      "gu": "આપને કયો શેપ અને કેરેટ જોઈએ, નેચરલ કે લેબ-ગ્રોન?"
+    },
+    "visit_confirmed": {
+      "en": "Confirmed: your office visit is booked for {when}. See you then!",
+      "hi": "कन्फर्म: आपकी ऑफिस विज़िट {when} के लिए बुक है। जल्द मिलते हैं!",
+      "gu": "કન્ફર્મ: આપની ઓફિસ મુલાકાત {when} માટે બુક છે. મળીએ ત્યારે!"
+    },
+    "visit_ask_day": {
+      "en": "We'd love to see you at the office! We're open {hours}. Which day would you like to visit?"
+    },
+    "items_intro": {
+      "en": "Here are stones from our stock:",
+      "hi": "हमारे स्टॉक से ये डायमंड देखें:",
+      "gu": "અમારા સ્ટોકમાંથી આ ડાયમંડ જુઓ:"
+    },
+    "items_caveat": {
+      "en": "List prices, before GST. Our sales team confirms the final rate.",
+      "hi": "ये लिस्ट प्राइस हैं, GST अलग। अंतिम रेट सेल्स टीम बताएगी।",
+      "gu": "આ લિસ્ટ પ્રાઇસ છે, GST અલગ. અંતિમ રેટ સેલ્સ ટીમ જણાવશે."
+    },
+    "handoff_ack": {
+      "en": "Of course. Our sales team will take it from here and reply in this chat. They can see what you've told me, so you won't need to repeat it.",
+      "hi": "ज़रूर। अब हमारी सेल्स टीम इसी चैट में आपको जवाब देगी। आपने जो बताया है वह उन्हें दिख रहा है, इसलिए दोबारा बताने की ज़रूरत नहीं।",
+      "gu": "ચોક્કસ. હવે અમારી સેલ્સ ટીમ આ જ ચેટમાં આપને જવાબ આપશે. આપે જણાવેલી વિગતો તેમને દેખાય છે, તેથી ફરી કહેવાની જરૂર નથી."
+    }
+  }
+}

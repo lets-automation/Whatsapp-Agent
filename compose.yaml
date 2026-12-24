@@ -1,0 +1,79 @@
+# The WhatsApp agent in Docker. deploy.bat runs this; see "Docker" in RUN_DEMO.md.
+name: whatsapp-agent
+
+x-common: &common
+  image: whatsapp-agent
+  init: true
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  # Mounted as a file, so keys are not in the image or in "docker inspect".
+  secrets: [{ source: env, target: /app/.env }]
+  logging: &logging
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  # Backend + dashboard
+  agent:
+    <<: *common
+    build: .
+    ports:
+      # This computer only. Keep 127.0.0.1: the dashboard opens here without a key.
+      - "127.0.0.1:${AGENT_PORT:-8000}:8000"
+    environment: &environment
+      TZ: Asia/Kolkata
+      KNOWLEDGE_DIR: ./knowledge-jewellery
+      SYSTEM_PROMPT_PATH: ./prompts/jewellery-system.txt
+      DATABASE_PATH: ./data/jewellery-demo.sqlite3
+      DASHBOARD_DOCKER_HOST: "true"
+    volumes:
+      # Chats live in a Docker volume: SQLite is not safe on a shared Windows folder.
+      - chats:/app/data
+      - ./data/logs:/app/data/logs
+      - ./backups:/app/backups
+      # Edit these on the PC, then press Reload in the dashboard. No rebuild needed.
+      - ./knowledge:/app/knowledge:ro
+      - ./knowledge-jewellery:/app/knowledge-jewellery:ro
+      - ./knowledge-diamonds:/app/knowledge-diamonds:ro
+      - ./prompts:/app/prompts:ro
+
+  # Free public address for Meta's webhook
+  tunnel:
+    profiles: [live]
+    image: cloudflare/cloudflared:2026.9.1
+    command: tunnel --no-autoupdate --protocol http2 --metrics 0.0.0.0:2000 --url http://agent:8000
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+    depends_on:
+      agent: { condition: service_healthy }
+
+  # Points WhatsApp at the tunnel, again whenever its address changes
+  connector:
+    <<: *common
+    profiles: [live]
+    # The API sending number, checked before Meta is changed (now Meta's test number).
+    command: python -m scripts.keep_connected --expected-number ${WHATSAPP_NUMBER:-15556438758}
+    environment: *environment
+    healthcheck:
+      test: [CMD, test, -f, /tmp/connected]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 90s
+      start_interval: 2s
+    depends_on:
+      agent: { condition: service_healthy }
+      tunnel: { condition: service_started }
+
+volumes:
+  chats:
+
+secrets:
+  env:
+    file: .env

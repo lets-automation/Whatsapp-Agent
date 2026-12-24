@@ -1,0 +1,124 @@
+[
+  {
+    "id": "solitaire-ring",
+    "service": "Natural solitaire ring (0.30–1.00 ct)",
+    "currency": "INR",
+    "minimum": 65000,
+    "maximum": 450000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "IGI/GIA certificate",
+      "BIS hallmarked 18K gold or platinum",
+      "First resize (sample policy)"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "labgrown-solitaire",
+    "service": "Lab-grown solitaire ring (1.00–2.00 ct)",
+    "currency": "INR",
+    "minimum": 60000,
+    "maximum": 160000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "IGI report",
+      "BIS hallmarked 18K gold"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "halo-ring",
+    "service": "Halo diamond ring",
+    "currency": "INR",
+    "minimum": 130000,
+    "maximum": 240000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "IGI certificate",
+      "BIS hallmarked 18K gold"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "diamond-band",
+    "service": "Wedding / eternity band",
+    "currency": "INR",
+    "minimum": 50000,
+    "maximum": 150000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "BIS hallmarked 18K gold or platinum"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "pendant-necklace",
+    "service": "Diamond pendant necklace with chain",
+    "currency": "INR",
+    "minimum": 50000,
+    "maximum": 130000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "IGI certificate",
+      "BIS hallmarked 18K gold",
+      "Matching chain"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "tennis-necklace",
+    "service": "Diamond tennis necklace",
+    "currency": "INR",
+    "minimum": 350000,
+    "maximum": 950000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "IGI certificate",
+      "BIS hallmarked 18K gold",
+      "Safety clasp"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "bridal-set",
+    "service": "Bridal necklace set with earrings",
+    "currency": "INR",
+    "minimum": 400000,
+    "maximum": 1500000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-2",
+    "inclusions": [
+      "Necklace and matching earrings",
+      "BIS hallmarked 18K gold",
+      "In-store design consultation"
+    ],
+    "recurring_costs": []
+  }
+]

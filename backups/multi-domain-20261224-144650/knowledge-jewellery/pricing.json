@@ -1,0 +1,122 @@
+[
+  {
+    "id": "solitaire-ring",
+    "service": "Natural solitaire engagement ring (0.30–1.00 ct)",
+    "currency": "INR",
+    "minimum": 65000,
+    "maximum": 450000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "IGI/GIA certificate",
+      "BIS hallmarked 18K gold or platinum",
+      "Resizing in store (sample policy)"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "labgrown-solitaire",
+    "service": "Lab-grown solitaire ring (0.50–2.00 ct)",
+    "currency": "INR",
+    "minimum": 30000,
+    "maximum": 180000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "IGI report",
+      "BIS hallmarked 18K gold"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "stud-earrings",
+    "service": "Diamond stud earrings (pair)",
+    "currency": "INR",
+    "minimum": 25000,
+    "maximum": 200000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "BIS hallmarked 18K gold",
+      "Screw-back or push-back"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "pendant",
+    "service": "Diamond pendant with chain",
+    "currency": "INR",
+    "minimum": 18000,
+    "maximum": 150000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "BIS hallmarked 18K gold",
+      "Matching chain"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "tennis-bracelet",
+    "service": "Diamond tennis bracelet",
+    "currency": "INR",
+    "minimum": 120000,
+    "maximum": 600000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "BIS hallmarked 18K gold",
+      "Box clasp with safety latch"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "eternity-band",
+    "service": "Wedding / eternity band",
+    "currency": "INR",
+    "minimum": 35000,
+    "maximum": 250000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "BIS hallmarked 18K gold or platinum"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "bridal-set",
+    "service": "Bridal diamond necklace set (made to order)",
+    "currency": "INR",
+    "minimum": 350000,
+    "maximum": 2500000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-14",
+    "valid_until": "2027-03-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Necklace and matching earrings",
+      "BIS hallmarked 18K gold",
+      "In-store design consultation"
+    ],
+    "recurring_costs": []
+  }
+]

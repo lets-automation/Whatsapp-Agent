@@ -1,0 +1,58 @@
+{
+  "allow_plain_numbers": true,
+  "copy": {
+    "auto_intro": {
+      "en": "Welcome to {brand} 💎 I'm the store's AI assistant. Send HUMAN anytime to chat with a store consultant, or STOP to pause replies.",
+      "hi": "{brand} में आपका स्वागत है 💎 मैं स्टोर का AI सहायक हूँ। स्टोर कंसल्टेंट से बात करने के लिए कभी भी HUMAN भेजें, या जवाब रोकने के लिए STOP भेजें।",
+      "gu": "{brand} માં આપનું સ્વાગત છે 💎 હું સ્ટોરનો AI સહાયક છું. સ્ટોર કન્સલ્ટન્ટ સાથે વાત કરવા ગમે ત્યારે HUMAN મોકલો, અથવા જવાબો રોકવા STOP મોકલો."
+    },
+    "welcome": {
+      "en": "Hi! Welcome to {brand} 💎 I'm the store's AI assistant. I can show you our diamond collections, share price ranges and arrange a showroom visit. Send HUMAN for a store consultant or STOP to end. What are you shopping for today — an engagement ring, earrings, a pendant, a bracelet or a bridal set?",
+      "hi": "नमस्ते! {brand} में आपका स्वागत है 💎 मैं स्टोर का AI सहायक हूँ। मैं हमारे डायमंड कलेक्शन, कीमत की रेंज और शोरूम विज़िट में मदद कर सकता हूँ। स्टोर कंसल्टेंट के लिए HUMAN या बंद करने के लिए STOP भेजें। आज आप क्या ढूँढ रहे हैं — एंगेजमेंट रिंग, इयररिंग्स, पेंडेंट, ब्रेसलेट या ब्राइडल सेट?",
+      "gu": "નમસ્તે! {brand} માં આપનું સ્વાગત છે 💎 હું સ્ટોરનો AI સહાયક છું. હું અમારા ડાયમંડ કલેક્શન, કિંમતની રેન્જ અને શોરૂમ મુલાકાતમાં મદદ કરી શકું છું. સ્ટોર કન્સલ્ટન્ટ માટે HUMAN અથવા બંધ કરવા STOP મોકલો. આજે આપ શું શોધી રહ્યા છો — એંગેજમેન્ટ રિંગ, ઇયરરિંગ્સ, પેન્ડન્ટ, બ્રેસલેટ કે બ્રાઇડલ સેટ?"
+    },
+    "unknown": {
+      "en": "I don't have that detail in the store's approved information. Send HUMAN and a store consultant will help you.",
+      "hi": "यह जानकारी स्टोर की स्वीकृत जानकारी में नहीं है। HUMAN भेजें, स्टोर कंसल्टेंट आपकी मदद करेंगे।",
+      "gu": "આ માહિતી સ્ટોરની મંજૂર વિગતોમાં નથી. HUMAN મોકલો, સ્ટોર કન્સલ્ટન્ટ આપની મદદ કરશે."
+    },
+    "fallback": {
+      "en": "Sorry, I'm having trouble answering right now. Please send a short text message, or send HUMAN for a store consultant.",
+      "hi": "माफ़ कीजिए, अभी जवाब देने में परेशानी हो रही है। कृपया छोटा संदेश भेजें, या स्टोर कंसल्टेंट के लिए HUMAN भेजें।",
+      "gu": "માફ કરશો, હમણાં જવાબ આપવામાં મુશ્કેલી છે. કૃપા કરીને ટૂંકો સંદેશ મોકલો, અથવા સ્ટોર કન્સલ્ટન્ટ માટે HUMAN મોકલો."
+    },
+    "price": {
+      "en": "Prices depend on the exact diamond and design. A store consultant can share a quote — send HUMAN to connect.",
+      "hi": "कीमत डायमंड और डिज़ाइन पर निर्भर करती है। स्टोर कंसल्टेंट कोटेशन दे सकते हैं — जुड़ने के लिए HUMAN भेजें।",
+      "gu": "કિંમત ડાયમંડ અને ડિઝાઇન પર આધારિત છે. સ્ટોર કન્સલ્ટન્ટ ક્વોટ આપી શકે છે — જોડાવા HUMAN મોકલો."
+    },
+    "price_caveat": {
+      "en": "Final price depends on the exact diamond, metal weight, design and the day's gold rate. Would you like to see pieces in your budget at the showroom?",
+      "hi": "अंतिम कीमत डायमंड, धातु के वज़न, डिज़ाइन और उस दिन के गोल्ड रेट पर निर्भर करती है। क्या आप अपने बजट में डिज़ाइन शोरूम में देखना चाहेंगे?",
+      "gu": "અંતિમ કિંમત ડાયમંડ, ધાતુના વજન, ડિઝાઇન અને તે દિવસના ગોલ્ડ રેટ પર આધારિત છે. શું આપ આપના બજેટમાં ડિઝાઇન શોરૂમમાં જોવા માંગો છો?"
+    },
+    "media": {
+      "en": "Thank you for sharing! I can only read text here. Please describe the design you like, or send HUMAN and a store consultant will look at your photo.",
+      "hi": "शेयर करने के लिए धन्यवाद! मैं यहाँ केवल टेक्स्ट पढ़ सकता हूँ। अपनी पसंद का डिज़ाइन लिखकर बताएं, या HUMAN भेजें — स्टोर कंसल्टेंट आपकी फ़ोटो देखेंगे।",
+      "gu": "શેર કરવા બદલ આભાર! હું અહીં ફક્ત ટેક્સ્ટ વાંચી શકું છું. આપને ગમતી ડિઝાઇન લખીને જણાવો, અથવા HUMAN મોકલો — સ્ટોર કન્સલ્ટન્ટ આપનો ફોટો જોશે."
+    },
+    "meeting_saved": {
+      "en": "Lovely! I've noted your showroom visit request for our team. It isn't confirmed yet — a store consultant will message or call you to confirm the slot. Which day and time suit you best?",
+      "hi": "बहुत बढ़िया! मैंने आपकी शोरूम विज़िट की रिक्वेस्ट टीम के लिए नोट कर ली है। यह अभी कन्फ़र्म नहीं है — स्टोर कंसल्टेंट समय कन्फ़र्म करने के लिए आपसे संपर्क करेंगे। आपके लिए कौन सा दिन और समय ठीक रहेगा?",
+      "gu": "સરસ! મેં આપની શોરૂમ મુલાકાતની વિનંતી ટીમ માટે નોંધી લીધી છે. તે હજી કન્ફર્મ નથી — સ્ટોર કન્સલ્ટન્ટ સમય કન્ફર્મ કરવા આપનો સંપર્ક કરશે. આપને કયો દિવસ અને સમય અનુકૂળ રહેશે?"
+    },
+    "meeting_next_step": {
+      "en": "Showroom visit requested"
+    },
+    "lead_saved": {
+      "en": "Thank you, I've noted your preferences for our store consultant.",
+      "hi": "धन्यवाद, मैंने आपकी पसंद स्टोर कंसल्टेंट के लिए नोट कर ली है।",
+      "gu": "આભાર, મેં આપની પસંદગી સ્ટોર કન્સલ્ટન્ટ માટે નોંધી લીધી છે."
+    },
+    "discovery": {
+      "en": "Which piece are you looking for — an engagement ring, earrings, a pendant, a bracelet or a bridal set? And is it for a special occasion?",
+      "hi": "आप कौन सा गहना ढूँढ रहे हैं — एंगेजमेंट रिंग, इयररिंग्स, पेंडेंट, ब्रेसलेट या ब्राइडल सेट? और क्या यह किसी खास मौके के लिए है?",
+      "gu": "આપ કયું ઘરેણું શોધી રહ્યા છો — એંગેજમેન્ટ રિંગ, ઇયરરિંગ્સ, પેન્ડન્ટ, બ્રેસલેટ કે બ્રાઇડલ સેટ? અને શું તે કોઈ ખાસ પ્રસંગ માટે છે?"
+    }
+  }
+}

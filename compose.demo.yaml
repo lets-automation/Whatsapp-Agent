@@ -1,0 +1,6 @@
+# deploy.bat demo: real AI, chatting from the dashboard. No WhatsApp.
+services:
+  agent:
+    environment:
+      WHATSAPP_MODE: simulator
+      DATABASE_PATH: ./data/simulator-demo.sqlite3

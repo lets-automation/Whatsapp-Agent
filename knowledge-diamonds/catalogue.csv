@@ -1,0 +1,29 @@
+id,name,category,price,availability,photo,diamond_type,shape,carat,colour,clarity,cut,certificate
+D101,Natural Round Diamond,Diamond,42000,In stock,D101.jpg,Natural,Round,0.30 ct,F,VS1,Excellent,GIA
+D102,Natural Round Diamond,Diamond,98000,In stock,D102.jpg,Natural,Round,0.50 ct,G,VS2,Excellent,IGI
+D103,Natural Round Diamond,Diamond,195000,In stock,D103.jpg,Natural,Round,0.70 ct,F,VS1,Excellent,GIA
+D104,Natural Round Diamond,Diamond,495000,In stock,D104.jpg,Natural,Round,1.00 ct,E,VS1,Excellent,GIA
+D105,Natural Round Diamond,Diamond,395000,In stock,D105.jpg,Natural,Round,1.01 ct,G,VS2,Excellent,GIA
+D106,Natural Round Diamond,Diamond,265000,In stock,D106.jpg,Natural,Round,1.02 ct,I,SI1,Very good,IGI
+D107,Natural Round Diamond,Diamond,1025000,In stock,D107.jpg,Natural,Round,1.50 ct,F,VVS2,Excellent,GIA
+D108,Natural Round Diamond,Diamond,1890000,On request,D108.jpg,Natural,Round,2.01 ct,G,VS1,Excellent,GIA
+D201,Natural Oval Diamond,Diamond,158000,In stock,D201.jpg,Natural,Oval,0.70 ct,F,VS2,Excellent,GIA
+D202,Natural Oval Diamond,Diamond,385000,In stock,D202.jpg,Natural,Oval,1.01 ct,F,VS1,Excellent,GIA
+D203,Natural Oval Diamond,Diamond,690000,In stock,D203.jpg,Natural,Oval,1.50 ct,G,VS2,Very good,IGI
+D204,Natural Princess Diamond,Diamond,235000,In stock,D204.jpg,Natural,Princess,0.90 ct,G,VS1,Very good,GIA
+D205,Natural Cushion Diamond,Diamond,360000,In stock,D205.jpg,Natural,Cushion,1.20 ct,H,VS2,Very good,IGI
+D206,Natural Pear Diamond,Diamond,345000,In stock,D206.jpg,Natural,Pear,1.00 ct,G,VS2,Excellent,GIA
+D207,Natural Emerald Diamond,Diamond,785000,In stock,D207.jpg,Natural,Emerald,1.51 ct,F,VVS2,Excellent,GIA
+D208,Natural Marquise Diamond,Diamond,132000,In stock,D208.jpg,Natural,Marquise,0.75 ct,G,SI1,Very good,IGI
+D209,Natural Heart Diamond,Diamond,335000,Sold,D209.jpg,Natural,Heart,1.00 ct,F,VS2,Very good,IGI
+L101,Lab-grown Round Diamond,Diamond,24000,In stock,L101.jpg,Lab-grown,Round,1.00 ct,E,VS1,Ideal,IGI
+L102,Lab-grown Round Diamond,Diamond,39000,In stock,L102.jpg,Lab-grown,Round,1.50 ct,F,VVS2,Ideal,IGI
+L103,Lab-grown Round Diamond,Diamond,58000,In stock,L103.jpg,Lab-grown,Round,2.00 ct,E,VVS2,Ideal,IGI
+L104,Lab-grown Round Diamond,Diamond,98000,In stock,L104.jpg,Lab-grown,Round,3.02 ct,F,VS1,Ideal,IGI
+L201,Lab-grown Oval Diamond,Diamond,38000,In stock,L201.jpg,Lab-grown,Oval,1.50 ct,E,VS1,Excellent,IGI
+L202,Lab-grown Oval Diamond,Diamond,55000,In stock,L202.jpg,Lab-grown,Oval,2.01 ct,F,VS1,Excellent,IGI
+L203,Lab-grown Emerald Diamond,Diamond,57000,In stock,L203.jpg,Lab-grown,Emerald,2.00 ct,E,VVS2,Excellent,IGI
+L204,Lab-grown Pear Diamond,Diamond,41000,In stock,L204.jpg,Lab-grown,Pear,1.70 ct,F,VS1,Excellent,IGI
+L205,Lab-grown Cushion Diamond,Diamond,66000,In stock,L205.jpg,Lab-grown,Cushion,2.50 ct,F,VS2,Excellent,IGI
+L206,Lab-grown Princess Diamond,Diamond,28000,In stock,L206.jpg,Lab-grown,Princess,1.20 ct,E,VS1,Excellent,IGI
+L207,Lab-grown Radiant Diamond,Diamond,64000,In stock,L207.jpg,Lab-grown,Radiant,2.20 ct,F,VVS2,Excellent,GIA

@@ -1,0 +1,15 @@
+{
+  "company_name": "Lets Automation",
+  "approved": true,
+  "approved_by": "Company owner, via explicit project instructions",
+  "approved_at": "2026-09-14",
+  "version": "1.0",
+  "public_contact": {
+    "website": "https://letsautomation.com/",
+    "email": "hello@letsautomation.com",
+    "phone": "+91 76002 40065",
+    "location": "Surat, Gujarat, India"
+  },
+  "sources": ["Owner-provided company description and restrictions, 2026-09-14", "https://letsautomation.com/ (public contact details checked 2026-09-14)"],
+  "note": "Approval covers the owner-supplied introduction/services and public contact details. Prices, guarantees, case studies, specific integrations, performance figures and delivery commitments are excluded. Review and version future edits."
+}

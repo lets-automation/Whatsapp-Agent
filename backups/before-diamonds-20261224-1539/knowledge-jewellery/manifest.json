@@ -1,0 +1,16 @@
+{
+  "company_name": "NPJ Jewels",
+  "pack_label": "Jewellery store (demo)",
+  "system_prompt": "prompts/assistant.txt",
+  "approved": true,
+  "approved_by": "Demo content for a client presentation (sample data, not a real store)",
+  "approved_at": "2026-12-24",
+  "version": "demo-2",
+  "public_contact": {
+    "location": "Showroom: Ghod Dod Road, Surat, Gujarat (sample address)."
+  },
+  "sources": [
+    "Sample content written for the WhatsApp demo, 2026-12-24"
+  ],
+  "note": "Every store detail, policy, piece and price in this folder is SAMPLE data. Replace company_name, public_contact, the .md files, catalogue.csv and pricing.json with the client's approved details before any real customer use."
+}

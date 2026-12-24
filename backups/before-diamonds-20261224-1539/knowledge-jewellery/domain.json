@@ -1,0 +1,33 @@
+{
+  "role": "A fine jewellery store selling diamond and gold rings and necklaces. Customers buy for engagements, weddings, anniversaries, gifts and daily wear.",
+  "fields": [
+    {"key": "piece", "label": "Piece", "report": true},
+    {"key": "style", "label": "Style", "report": false},
+    {"key": "shape", "label": "Diamond shape", "report": true},
+    {"key": "carat", "label": "Carat / size", "report": true},
+    {"key": "colour", "label": "Colour"},
+    {"key": "clarity", "label": "Clarity"},
+    {"key": "cut", "label": "Cut"},
+    {"key": "certificate", "label": "Certificate"},
+    {"key": "diamond_type", "label": "Natural / lab-grown", "report": true},
+    {"key": "metal", "label": "Metal", "report": true},
+    {"key": "size", "label": "Ring size / length"},
+    {"key": "budget", "label": "Budget"},
+    {"key": "occasion", "label": "Occasion", "report": true},
+    {"key": "quantity", "label": "Quantity"},
+    {"key": "delivery", "label": "Needed by"}
+  ],
+  "card_fields": ["carat", "shape", "colour", "clarity", "diamond_type", "metal", "certificate", "size"],
+  "price_rule": "list",
+  "negotiation_handoff": true,
+  "sample_prompts": [
+    ["Hi", "Hi"],
+    ["Oval ring", "I'm looking for an oval engagement ring under 2 lakh"],
+    ["Necklace", "Show me diamond necklaces for a wedding"],
+    ["Prices", "What are your prices?"],
+    ["Certificate", "Are your diamonds certified?"],
+    ["Discount", "Can you give me a discount?"],
+    ["Book a visit", "I'd like to visit your showroom tomorrow"],
+    ["हिंदी", "मुझे सगाई के लिए अंगूठी चाहिए"]
+  ]
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d33">
+  <title>Lets Automation · WhatsApp Agent</title>
+  <link rel="stylesheet" href="/assets/console.css">
+  <script src="/assets/console.js" defer></script>
+</head>
+<body>
+  <!-- Unlock -->
+  <section id="unlock" class="unlock">
+    <div class="unlock-card">
+      <div class="brand big"><span class="brand-mark">la</span><span class="brand-name">Lets Automation<small>WhatsApp AI Agent</small></span></div>
+      <h1>Every WhatsApp conversation, handled.</h1>
+      <p class="muted">Shared inbox, AI replies, leads, bookings and analytics for any business, in one private workspace.</p>
+      <form id="unlock-form">
+        <label for="admin-token">Workspace access key</label>
+        <input id="admin-token" type="password" autocomplete="off" placeholder="Paste ADMIN_TOKEN from .env" required>
+        <button type="submit" class="btn primary block">Open workspace</button>
+        <p id="unlock-error" role="alert" class="form-error"></p>
+      </form>
+      <p class="tiny muted">The key stays in this tab's memory only and is cleared when you lock or reload.</p>
+    </div>
+    <div class="unlock-side" aria-hidden="true">
+      <div class="preview-card"><span class="dot green"></span><strong>AI agent</strong><p>Answers questions, shares approved prices and captures visit requests 24/7.</p></div>
+      <div class="preview-card"><span class="dot purple"></span><strong>Human takeover</strong><p>Your team steps in from the shared inbox whenever it matters.</p></div>
+      <div class="preview-card"><span class="dot blue"></span><strong>Leads &amp; bookings</strong><p>Every enquiry tracked from new to won.</p></div>
+    </div>
+  </section>
+
+  <!-- Workspace -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">la</span><span class="brand-name">Lets Automation<small>WhatsApp AI Agent</small></span></div>
+      <nav aria-label="Workspace">
+        <p class="nav-group">Engage</p>
+        <button class="nav" data-view="overview"><span class="ico">◔</span>Overview</button>
+        <button class="nav" data-view="inbox"><span class="ico">✉</span>Inbox<span id="nav-inbox-count" class="nav-count" hidden></span></button>
+        <button class="nav" data-view="contacts"><span class="ico">☺</span>Contacts</button>
+        <p class="nav-group">Sales</p>
+        <button class="nav" data-view="leads"><span class="ico">◎</span>Leads</button>
+        <button class="nav" data-view="bookings"><span class="ico">▦</span>Bookings<span id="nav-bookings-count" class="nav-count" hidden></span></button>
+        <button class="nav" data-view="catalogue"><span class="ico">◇</span>Catalogue</button>
+        <p class="nav-group">Marketing</p>
+        <button class="nav" data-view="broadcasts"><span class="ico">➚</span>Broadcasts</button>
+        <button class="nav" data-view="templates"><span class="ico">▤</span>Templates</button>
+        <p class="nav-group">Setup</p>
+        <button class="nav" data-view="quick"><span class="ico">⚡</span>Quick replies</button>
+        <button class="nav" data-view="settings"><span class="ico">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="avatar sm">LA</span>
+        <div><strong>Workspace owner</strong><small id="foot-pack">Knowledge pack</small></div>
+        <button id="lock" class="icon-btn" title="Lock workspace" aria-label="Lock workspace">⎋</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="page-title">Overview</h1><p id="page-sub" class="muted"></p></div>
+        <div class="top-actions">
+          <span id="mode-badge" class="pill">…</span>
+          <span id="ai-badge" class="pill subtle">…</span>
+          <button id="global-toggle" class="btn ghost">Pause all bots</button>
+        </div>
+      </header>
+      <div id="alert" class="alert" hidden></div>
+
+      <!-- Overview -->
+      <section id="view-overview" class="view">
+        <div class="toolbar"><div class="seg" id="range"><button data-days="7">7 days</button><button data-days="14" class="on">14 days</button><button data-days="30">30 days</button></div></div>
+        <div id="kpis" class="kpis"></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><h2>Messages</h2><div class="legend"><span class="key in"></span>Customer<span class="key bot"></span>AI agent<span class="key team"></span>Team</div></div><div id="chart-messages" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Lead pipeline</h2></div><div id="chart-pipeline" class="bars"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><h2>Top question topics</h2></div><div id="chart-topics" class="bars"></div></div>
+          <div class="card"><div class="card-head"><h2>Most asked</h2><span class="tiny muted">Repeated customer messages</span></div><ol id="top-messages" class="ranked"></ol></div>
+        </div>
+      </section>
+
+      <!-- Inbox -->
+      <section id="view-inbox" class="view inbox" hidden>
+        <section class="pane list-pane">
+          <div class="pane-head"><input id="inbox-search" type="search" placeholder="Search name, number, message…" aria-label="Search conversations"><button id="new-sim" class="icon-btn" title="New rehearsal customer" aria-label="New rehearsal customer" hidden>＋</button></div>
+          <div class="chips" id="inbox-filters"><button data-filter="all" class="on">All</button><button data-filter="bot">AI agent</button><button data-filter="human">Team</button><button data-filter="waiting">Waiting</button></div>
+          <div id="inbox-list" class="conv-list"></div>
+        </section>
+        <section class="pane chat-pane">
+          <div class="chat-head">
+            <span id="chat-avatar" class="avatar">?</span>
+            <div class="grow"><h2 id="chat-title">Select a conversation</h2><p id="chat-sub" class="tiny muted">Conversations appear here as customers message you.</p></div>
+            <span id="chat-state" class="pill subtle" hidden></span>
+            <div id="chat-actions" class="chat-actions" hidden>
+              <button id="btn-takeover" class="btn small">Take over</button>
+              <button id="btn-handback" class="btn small primary">Hand back to AI</button>
+              <button class="btn small ghost" data-control="extend" title="Extend the session">Extend</button>
+              <button class="btn small ghost" data-control="reset" title="Fresh session and AI context">Reset</button>
+            </div>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="sim-prompts" class="sim-prompts" hidden><span class="tiny muted">Try as customer:</span></div>
+          <form id="composer" class="composer">
+            <div class="composer-row">
+              <select id="speaker" aria-label="Send as"><option value="team">Reply as team</option><option value="customer">Rehearsal customer</option></select>
+              <div class="qr-wrap"><button id="qr-toggle" type="button" class="btn small ghost">⚡ Quick replies</button><div id="qr-menu" class="qr-menu" hidden></div></div>
+              <span id="composer-hint" class="tiny muted grow"></span>
+            </div>
+            <div class="composer-input"><textarea id="message-input" rows="2" maxlength="2000" placeholder="Type a reply…" aria-label="Message"></textarea><button id="send" class="btn primary" type="submit">Send</button></div>
+          </form>
+        </section>
+        <aside id="profile" class="pane profile-pane"><p class="empty">Contact details appear here.</p></aside>
+      </section>
+
+      <!-- Contacts -->
+      <section id="view-contacts" class="view" hidden>
+        <div class="toolbar"><input id="contacts-search" type="search" placeholder="Search contacts…" aria-label="Search contacts"><span id="contacts-count" class="tiny muted"></span></div>
+        <div class="card flush"><div class="table-wrap"><table><thead><tr><th>Contact</th><th>Language</th><th>Stage</th><th>Tags</th><th>Messages</th><th>Last activity</th></tr></thead><tbody id="contacts-table"></tbody></table></div></div>
+      </section>
+
+      <!-- Leads -->
+      <section id="view-leads" class="view" hidden>
+        <div class="toolbar"><input id="leads-search" type="search" placeholder="Search leads…" aria-label="Search leads"><select id="leads-tag" aria-label="Filter by tag"><option value="">All tags</option></select><span class="grow"></span><button id="export" class="btn ghost">Export CSV</button></div>
+        <div id="board" class="board"></div>
+      </section>
+
+      <!-- Bookings -->
+      <section id="view-bookings" class="view" hidden>
+        <div class="chips" id="booking-filters"><button data-state="all" class="on">All</button><button data-state="requested">Requested</button><button data-state="confirmed">Confirmed</button><button data-state="completed">Completed</button><button data-state="cancelled">Cancelled</button></div>
+        <p class="tiny muted note">The AI agent records visit and appointment requests; it never confirms a time. Updating a booking here changes your records only. Message the customer from the inbox.</p>
+        <div class="card flush"><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Request</th><th>Preferred time</th><th>Interest</th><th>Requested</th><th>Status</th><th></th></tr></thead><tbody id="bookings-table"></tbody></table></div></div>
+      </section>
+
+      <!-- Catalogue -->
+      <section id="view-catalogue" class="view" hidden>
+        <p id="catalogue-pack" class="tiny muted note"></p>
+        <div id="catalogue-items" class="cards"></div>
+        <div class="card flush"><div class="card-head pad"><h2>Approved price list</h2><span class="tiny muted">The only amounts the AI agent can quote</span></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Price range</th><th>Includes</th><th>Valid until</th></tr></thead><tbody id="prices-table"></tbody></table></div></div>
+      </section>
+
+      <!-- Broadcasts (UI only) -->
+      <section id="view-broadcasts" class="view" hidden>
+        <div class="banner">Preview only: broadcast sending is switched off in this build. Nothing is sent to customers. Bulk messages also need Meta-approved templates and customer opt-in.</div>
+        <div class="grid-2 wide-left">
+          <div class="card">
+            <div class="card-head"><h2>New broadcast</h2></div>
+            <label for="bc-name">Campaign name</label><input id="bc-name" placeholder="e.g. Weekend open house">
+            <label>Audience (lead stage)</label><div class="chips" id="bc-stages"></div>
+            <label for="bc-tag">Tag</label><select id="bc-tag"><option value="">Any tag</option></select>
+            <label for="bc-template">Template</label><select id="bc-template"></select>
+            <label for="bc-when">Schedule</label><input id="bc-when" type="datetime-local">
+            <div class="row gap"><button class="btn primary" disabled title="Sending is disabled in this build">Send broadcast</button><span id="bc-count" class="tiny muted"></span></div>
+          </div>
+          <div class="card phone-card"><div class="card-head"><h2>Preview</h2></div><div class="phone"><div id="bc-preview" class="bubble-preview"></div></div></div>
+        </div>
+        <div class="card"><div class="card-head"><h2>Campaigns</h2></div><p class="empty">No campaigns sent. Results (sent, delivered, read, replied) will appear here.</p></div>
+      </section>
+
+      <!-- Templates (UI only) -->
+      <section id="view-templates" class="view" hidden>
+        <div class="banner">Template drafts live in this browser tab only. Submit real templates for approval in Meta's WhatsApp Manager.</div>
+        <div class="grid-2 wide-left">
+          <div id="template-list" class="cards one"></div>
+          <form id="template-form" class="card">
+            <div class="card-head"><h2>New template draft</h2></div>
+            <label for="tp-name">Name</label><input id="tp-name" placeholder="lowercase_with_underscores" pattern="[a-z0-9_]{3,40}" required>
+            <label for="tp-cat">Category</label><select id="tp-cat"><option>Marketing</option><option>Utility</option></select>
+            <label for="tp-lang">Language</label><select id="tp-lang"><option>English</option><option>Hindi</option><option>Gujarati</option></select>
+            <label for="tp-body">Body</label><textarea id="tp-body" rows="5" maxlength="1024" placeholder="Hi {{1}}, …" required></textarea>
+            <button class="btn primary" type="submit">Save draft</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Quick replies -->
+      <section id="view-quick" class="view" hidden>
+        <div class="grid-2 wide-left">
+          <div id="quick-list" class="cards one"></div>
+          <form id="quick-form" class="card">
+            <div class="card-head"><h2>New quick reply</h2></div>
+            <label for="qr-title">Title</label><input id="qr-title" maxlength="60" required placeholder="e.g. Store hours">
+            <label for="qr-text">Message</label><textarea id="qr-text" rows="5" maxlength="1000" required></textarea>
+            <button class="btn primary" type="submit">Add quick reply</button>
+            <p class="tiny muted">Use them from the Inbox composer with ⚡ Quick replies.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" class="view" hidden>
+        <div class="card"><div class="card-head"><h2>Business knowledge packs</h2><span class="tiny muted">What the AI agent knows: business facts, catalogue, prices, wording</span></div><div id="packs" class="cards"></div><p class="tiny muted">Add a business: copy a <code>knowledge-&lt;name&gt;</code> folder (manifest.json, company.md, services.md, faqs.md, case-studies.md, pricing.json, optional copy.json), then activate it here. The choice is remembered for this database.</p></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><h2>Workspace</h2></div><div id="ws-facts" class="facts"></div>
+            <label class="switch"><input id="mask-toggle" type="checkbox"><span>Hide business names in chat transcripts (for product demos)</span></label></div>
+          <div class="card"><div class="card-head"><h2>Agent API</h2><span id="api-state" class="pill subtle"></span></div>
+            <p class="tiny muted">Read-only endpoints other agents or tools can poll. Authenticate with <code>Authorization: Bearer &lt;AGENT_API_TOKEN&gt;</code> (set it in .env, at least 32 characters; the admin key also works).</p>
+            <ul class="endpoints"><li><code>GET /api/v1/leads?status=new&amp;tag=vip&amp;since=&lt;unix&gt;</code></li><li><code>GET /api/v1/conversations?since=&lt;unix&gt;</code></li><li><code>GET /api/v1/conversations/{id}</code></li><li><code>GET /api/v1/bookings</code></li></ul>
+            <pre class="code">curl -H "Authorization: Bearer $AGENT_API_TOKEN" http://127.0.0.1:8000/api/v1/leads</pre></div>
+        </div>
+      </section>
+      <footer class="footer"><span>Lets Automation · WhatsApp AI Agent</span><span id="footer-sync" class="tiny muted"></span></footer>
+    </main>
+  </div>
+
+  <!-- Contact drawer -->
+  <div id="drawer" class="drawer" hidden><div class="drawer-panel"><button id="drawer-close" class="icon-btn close" aria-label="Close">✕</button><div id="drawer-body"></div></div></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

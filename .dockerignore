@@ -1,0 +1,12 @@
+# Only what the agent needs goes into the image. .env, data and backups must never be added.
+*
+!pyproject.toml
+!uv.lock
+!app
+!scripts
+!prompts
+!knowledge*
+**/__pycache__
+**/*.py[cod]
+**/.env*
+**/*.sqlite*

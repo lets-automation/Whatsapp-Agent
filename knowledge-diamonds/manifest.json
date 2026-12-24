@@ -1,0 +1,16 @@
+{
+  "company_name": "NPJ Diamonds",
+  "pack_label": "Diamond trading (demo)",
+  "system_prompt": "prompts/assistant.txt",
+  "approved": true,
+  "approved_by": "Demo content for a client presentation (sample data, not a real business)",
+  "approved_at": "2026-12-24",
+  "version": "demo-1",
+  "public_contact": {
+    "location": "Office: Mahidharpura, Surat, Gujarat (sample address)."
+  },
+  "sources": [
+    "Sample content written for the WhatsApp demo, 2026-12-24"
+  ],
+  "note": "Every company detail, policy, stone, price and picture in this folder is SAMPLE data. Replace it all with the client's approved details before any real customer use."
+}

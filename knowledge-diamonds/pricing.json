@@ -1,0 +1,82 @@
+[
+  {
+    "id": "natural-small",
+    "service": "Natural diamond, 0.30–0.90 ct",
+    "currency": "INR",
+    "minimum": 42000,
+    "maximum": 235000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Original GIA or IGI certificate"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "natural-one",
+    "service": "Natural diamond, 1.00–1.20 ct",
+    "currency": "INR",
+    "minimum": 265000,
+    "maximum": 495000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Original GIA or IGI certificate"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "natural-large",
+    "service": "Natural diamond, 1.50–2.01 ct",
+    "currency": "INR",
+    "minimum": 690000,
+    "maximum": 1890000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Original GIA or IGI certificate"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "lab-small",
+    "service": "Lab-grown diamond, 1.00–1.70 ct",
+    "currency": "INR",
+    "minimum": 24000,
+    "maximum": 41000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Original GIA or IGI certificate"
+    ],
+    "recurring_costs": []
+  },
+  {
+    "id": "lab-large",
+    "service": "Lab-grown diamond, 2.00–3.02 ct",
+    "currency": "INR",
+    "minimum": 55000,
+    "maximum": 98000,
+    "approved_for_sharing": true,
+    "approved_by": "Demo sample prices (not real)",
+    "approved_at": "2026-12-24",
+    "valid_until": "2027-12-31",
+    "version": "demo-1",
+    "inclusions": [
+      "Original GIA or IGI certificate"
+    ],
+    "recurring_costs": []
+  }
+]
