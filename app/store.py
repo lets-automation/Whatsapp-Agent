@@ -11,6 +11,7 @@ from app.config import Settings
 from app.logs import logger
 from app.models import IncomingEvent, LeadFact
 from app.policy import control_intent, copy, language_of
+from app.typos import heard
 from app.whatsapp import reason
 
 
@@ -281,7 +282,11 @@ class Store:
                     ),
                 )
                 accepted += 1
-                note = (cid, lang, queued or self._why_no_reply(con, cid, intent, fresh, now))
+                note = (
+                    cid,
+                    lang,
+                    queued or self._why_no_reply(con, cid, intent, fresh, now, event.timestamp),
+                )
             if note:
                 cid, lang, outcome = note
                 logger.bind(chat=cid).info(
@@ -293,7 +298,7 @@ class Store:
                 )
         return accepted
 
-    def _why_no_reply(self, con, cid, intent, fresh, now) -> str:
+    def _why_no_reply(self, con, cid, intent, fresh, now, sent) -> str:
         session = con.execute("SELECT * FROM sessions WHERE contact_id=?", (cid,)).fetchone()
         if intent in {"stop", "human"}:
             return f"customer sent {intent.upper()}"
@@ -305,6 +310,8 @@ class Store:
             return "the team has this chat (press Hand back to AI to resume)"
         if session["state"] == "stopped":
             return "the customer stopped replies"
+        if sent < session["control_at"]:
+            return "it was sent before the chat was last reset or changed"
         if session["reply_count"] >= self.settings.reply_limit and session["expires_at"] > now:
             return "the reply limit for this session is used up"
         return "no active session"
@@ -508,7 +515,10 @@ class Store:
             "timeline",
             "next_step",
         ):
-            if since and evidence.get(key, {}).get("message_id", 0) <= since:
+            told = evidence.get(key, {}).get("message_id", 0)
+            # The plans belong to one chat; who the customer is stays known.
+            old = key not in {"business", "industry"} and told < session["history_start"]
+            if (since and told <= since) or old:
                 lead.pop(key, None)
         return session, history, lead
 
@@ -609,7 +619,7 @@ class Store:
                     cid,
                     pack,
                     now,
-                    [r for r in requirements if r.evidence in sources.get(r.message_id, "")],
+                    [r for r in requirements if heard(r.evidence, sources.get(r.message_id, ""))],
                     offered,
                     (handoff, job["text"]) if handoff else None,
                     forget,

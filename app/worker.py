@@ -7,6 +7,7 @@ from filelock import FileLock, Timeout
 
 from app import booking
 from app.config import Settings
+from app.domain import words
 from app.knowledge import Knowledge
 from app.llm import make_model
 from app.logs import logger, where
@@ -20,12 +21,14 @@ from app.policy import (
     asks_photo,
     asks_price,
     copy,
+    is_greeting,
     safe_text,
     stated_budget,
     stated_name,
     typed_language,
 )
 from app.store import Store
+from app.typos import heard, tidy
 from app.whatsapp import make_sender
 
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
@@ -42,6 +45,11 @@ def transient(exc: Exception) -> bool:
 def failure(exc: Exception) -> str:
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     return type(exc).__name__ + (f" {code}" if isinstance(code, int) else "")
+
+
+def says_nothing(decision) -> bool:
+    decision = Decision.model_validate(decision)
+    return decision.action == "reply" and not decision.reply.strip() and not decision.item_ids
 
 
 class Worker:
@@ -172,13 +180,24 @@ class Worker:
         """Call the model, retrying transient provider errors within the overall timeout."""
         loop = asyncio.get_running_loop()
         deadline = loop.time() + self.settings.model_timeout_seconds
-        attempt = 0
+        attempt, empty = 0, None
         while True:
             attempt += 1
             try:
                 async with asyncio.timeout_at(deadline):
-                    return await self.model.generate(history, lead, lang, self.knowledge)
+                    result = await self.model.generate(history, lead, lang, self.knowledge)
+                if empty:
+                    result.input_tokens += empty.input_tokens
+                    result.output_tokens += empty.output_tokens
+                elif says_nothing(result.decision) and deadline - loop.time() > 5:
+                    # Gemini sometimes returns a valid answer with no text, even to "Hello".
+                    logger.warning("AI returned an empty answer, asking once more")
+                    empty = result
+                    continue
+                return result
             except Exception as exc:
+                if empty:
+                    return empty  # still usable: trusted wording fills in
                 wait = min(2.0 ** (attempt - 1), 4.0)
                 if (
                     attempt >= self.settings.model_attempts
@@ -197,7 +216,7 @@ class Worker:
         Offers the visiting hours, books a time inside them as Confirmed, asks again for
         times outside them, and answers "is my slot booked?" from the real status.
         """
-        text = job["text"] or ""
+        text = tidy(job["text"])
         plan = booking.plan_for(
             self.store,
             job["contact_id"],
@@ -216,7 +235,7 @@ class Worker:
             facts = [LeadFact(field="budget", **said)]
             if any(f.key == "budget" for f in self.knowledge.domain.fields):
                 needs = [Requirement(key="budget", **said)]
-        if name := stated_name(text):
+        if name := stated_name(job["text"] or ""):
             facts.append(
                 LeadFact(field="name", value=name, evidence=name, message_id=job["message_id"])
             )
@@ -259,17 +278,18 @@ class Worker:
             logger.info("Customer sent a {}: asked them to type instead", job["message_type"])
             self.store.finish_job(job, copy("media", lang), [], history, pack=self.pack)
             return
-        if asks_contact(job["text"]):
+        said = tidy(job["text"])  # typos corrected, for the fixed rules only
+        if asks_contact(said):
             logger.info("Answered with the approved contact details")
             self.store.finish_job(
                 job, self.knowledge.contact_reply(lang), [], history, pack=self.pack
             )
             return
-        bargaining = self.knowledge.domain.negotiation_handoff and asks_negotiation(job["text"])
+        bargaining = self.knowledge.domain.negotiation_handoff and asks_negotiation(said)
         # "Is the price flexible?" is about price, not flexible visit timing. "I'll take that
         # one" can still pick a visit time, so bookings are checked first for it.
-        about_price = asks_price(job["text"]) or "%" in job["text"]
-        price_talk = bargaining and about_price and not asks_meeting(job["text"])
+        about_price = asks_price(said) or "%" in job["text"]
+        price_talk = bargaining and about_price and not asks_meeting(said)
         # "Can I visit tomorrow at 3? Any discount?" books the visit and tells the team.
         both = "Asked about a discount or price while booking a visit"
         handoff = both if bargaining and about_price else None
@@ -290,6 +310,9 @@ class Worker:
             self.store, job["contact_id"], offset=self.settings.business_utc_offset_minutes
         )
         saved = self.store.requirement(job["contact_id"], self.pack)
+        # What was asked in an earlier chat (before a reset, or a day ago) must not limit this one.
+        stale = {k for k, v in saved.items() if v["message_id"] < session["history_start"]}
+        saved = {k: v for k, v in saved.items() if k not in stale}
         lead["requirement"] = {k: v["value"] for k, v in saved.items()}
         lead = dict(lead, store_visiting_hours=booking.hours_text(*booking.hours(self.store)))
         if status["state"] != "none":
@@ -362,19 +385,21 @@ class Worker:
             r
             for r in decision.requirements
             if r.key in keys
-            and r.evidence in sources.get(r.message_id, "")
+            and heard(r.evidence, sources.get(r.message_id, ""))
             and self.knowledge.is_preference(r.key, r.value)
         ]
         needs, forget = self.knowledge.settle(saved, needs)
+        if needs:
+            forget = forget | stale  # a new enquiry replaces the old one on the dashboard too
         again = False
-        if asks_photo(job["text"]) and not self.knowledge.find_items(decision.item_ids):
+        if asks_photo(said) and not self.knowledge.find_items(decision.item_ids):
             # "Send a photo" means the items just shown.
             shown = self.store.offered(job["contact_id"], self.pack)[-3:]
             if any(i.photo for i in self.knowledge.find_items(shown)):
                 decision.action, decision.item_ids, decision.reply = "show_items", shown, ""
                 again = True
-        wants_list = asks_list(job["text"]) and not asks_price(job["text"])
-        if wants_list and self.knowledge.items and not asks_person(job["text"]):
+        wants_list = asks_list(said) and not asks_price(said)
+        if wants_list and self.knowledge.items and not asks_person(said):
             if decision.action == "handoff":
                 decision.action = "reply"  # the assistant can send a list itself
         if decision.action == "handoff":
@@ -394,7 +419,7 @@ class Worker:
         stated = {k: v for k, v in lead["requirement"].items() if k not in forget}
         stated |= {r.key: r.value for r in needs}
         items, exact = (picked, True) if again else self.knowledge.fit(picked, stated)
-        offered, photos, too_low = [], [], False
+        offered, photos, too_low, closest = [], [], False, "items_closest"
         if wants_list and not again and decision.action in {"reply", "save_lead", "show_items"}:
             # "Can you send a list?" gets the list, never another question.
             seen = self.store.offered(job["contact_id"], self.pack)
@@ -403,6 +428,11 @@ class Worker:
                 # Everything matching was already shown: open up to the wider stock.
                 wide = {k: v for k, v in stated.items() if k in {"piece", "category", "budget"}}
                 listed, listed_exact = self.knowledge.choices(wide, seen=seen)
+            if not listed and "budget" in stated and self.knowledge.sells(stated):
+                # Nothing is that cheap: still answer with a list, lowest prices first.
+                free = {k: v for k, v in stated.items() if k != "budget"}
+                listed, listed_exact = self.knowledge.choices(free, limit=len(self.knowledge.items))
+                listed, listed_exact, closest = listed[:3], False, "items_over_budget"
             if listed:
                 picked = items = listed
                 exact, decision.reply = listed_exact, ""
@@ -417,16 +447,30 @@ class Worker:
                 if listed and (listed_exact or decision.action == "show_items"):
                     picked = items = listed
                     exact, decision.reply = listed_exact, ""
-        meeting = asks_meeting(job["text"])
+        meeting = asks_meeting(said)
+        if says_nothing(decision) and not items and not meeting and not asks_price(said):
+            # The AI gave no answer even when asked again. "Ring" still deserves rings.
+            kinds = set().union(*(words(i.category) for i in self.knowledge.items))
+            named = words(said) & kinds
+            if named and len(said.split()) <= 8:
+                wanted = {k: v for k, v in stated.items() if k != "category"}
+                wanted["piece"] = " ".join(sorted(named))
+                items, exact = self.knowledge.choices(wanted, limit=3)
+                if not items:
+                    items, exact = self.knowledge.choices({"piece": wanted["piece"]}, limit=3)
+                    exact = False
+                picked = items
+                logger.info("Showing items for the customer's own words instead")
         # An explicit visit/meeting request wins over a price mention in the same message
         # ("I'd like to visit the showroom, my budget is 2 lakh") so the request is saved.
         if meeting:
             reply = copy("meeting_saved", lang)
         elif (picked and not items) or too_low:
+            logger.info("Nothing fits the budget the customer gave in this chat")
             reply = copy("items_none", lang)
-        elif not items and (asks_price(job["text"]) or decision.action == "quote"):
+        elif not items and (asks_price(said) or decision.action == "quote"):
             reply = self.knowledge.price_reply(
-                self.knowledge.price_for(decision.price_id, job["text"]), lang
+                self.knowledge.price_for(decision.price_id, said), lang
             )
             if len(reply) > self.settings.max_reply_characters:
                 # Do not truncate a quotation and accidentally hide a recurring charge or scope.
@@ -447,12 +491,12 @@ class Worker:
             own = safe_text(decision.reply, secrets, self.settings.max_reply_characters)
             if not own and decision.reply.strip():
                 logger.warning("The AI's sentence was withheld by the safety filter")
-            reply = own or copy("unknown", lang)
+            reply = own or copy("greeting" if is_greeting(said) else "unknown", lang)
             if items:
                 script = {"hi": r"[\u0900-\u097f]", "gu": r"[\u0a80-\u0aff]"}.get(lang)
                 if script and not re.search(script, own or ""):
                     own = None  # a sentence in another language above a Hindi or Gujarati reply
-                intro = own if exact else copy("items_closest", lang)
+                intro = own if exact else copy(closest, lang)
                 reply = self.knowledge.items_reply(items, intro, lang)
                 room = self.settings.max_reply_characters - len(copy("auto_intro", lang)) - 2
                 while len(reply) > room and len(items) > 1:

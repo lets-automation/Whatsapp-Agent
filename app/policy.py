@@ -98,6 +98,19 @@ def asks_photo(text: str) -> bool:
     )
 
 
+def is_greeting(text: str) -> bool:
+    """Only a greeting, nothing else: "Hello", "hii", "good morning", "namaste ji"."""
+    return bool(
+        re.fullmatch(
+            r"\W*(?:h+i+|he+y+|hel+o+|namaste|namaskar|kem cho|good (?:morning|afternoon|evening)"
+            r"|jai shree krishna|नमस्ते|नमस्कार|નમસ્તે|નમસ્કાર|કેમ છો)"
+            r"(?: (?:ji|sir|madam|there|team|जी|જી))?\W*",
+            text or "",
+            re.I,
+        )
+    )
+
+
 def asks_list(text: str) -> bool:
     """ "Can you provide a list", "what options do you have", "show me your collection"."""
     return bool(
@@ -404,6 +417,16 @@ COPY["items_closest"] = {
     "en": "I don't have an exact match, but these are the closest:",
     "hi": "बिल्कुल वैसा तो नहीं है, पर ये सबसे मिलते-जुलते हैं:",
     "gu": "બરાબર એવું તો નથી, પણ આ સૌથી નજીકના છે:",
+}
+COPY["greeting"] = {
+    "en": "Hello! How can I help you today?",
+    "hi": "नमस्ते! आज मैं आपकी क्या मदद कर सकता हूँ?",
+    "gu": "નમસ્તે! આજે હું આપની શું મદદ કરી શકું?",
+}
+COPY["items_over_budget"] = {
+    "en": "Nothing is within that budget right now. These are our lowest-priced options:",
+    "hi": "इस बजट में अभी कुछ नहीं है। हमारे सबसे कम कीमत वाले विकल्प ये हैं:",
+    "gu": "આ બજેટમાં હાલ કંઈ નથી. અમારા સૌથી ઓછી કિંમતના વિકલ્પો આ છે:",
 }
 COPY["items_none"] = {
     "en": "I don't have a match within that budget. Would you like to raise it a little or see a different option? You can also send HUMAN for our team.",
